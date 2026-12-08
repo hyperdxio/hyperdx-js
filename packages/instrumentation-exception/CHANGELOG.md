@@ -1,5 +1,13 @@
 # @hyperdx/instrumentation-exception
 
+## 0.3.1
+
+### Patch Changes
+
+- c3fcab1: Deprecate the HyperDX SDKs. Use `@clickhouse/clickstack-browser` for browsers and `@clickhouse/clickstack-node` for Node.js; where neither covers a package, use the upstream OpenTelemetry SDKs. Each package's README names its replacement.
+- Updated dependencies [c3fcab1]
+  - @hyperdx/instrumentation-sentry-node@0.2.2
+
 ## 0.3.0
 
 ### Minor Changes
