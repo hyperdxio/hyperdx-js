@@ -70,7 +70,7 @@ import {
   SplunkContextManager,
 } from './SplunkContextManager';
 import { resourceFromAttributes } from '@opentelemetry/resources';
-import { SDK_INFO } from '@opentelemetry/core';
+import { globalErrorHandler, SDK_INFO } from '@opentelemetry/core';
 import { getBrowserContextResourceAttributes } from './browserContext';
 import {
   ATTR_SERVICE_NAME,
@@ -641,7 +641,7 @@ export const Rum: RumOtelWebType = {
       // this condition applies when the page is hidden or when it's closed
       // see for more details: https://developers.google.com/web/updates/2018/07/page-lifecycle-api#developer-recommendations-for-each-state
       if (document.visibilityState === 'hidden') {
-        this._processor?.forceFlush();
+        this._processor?.forceFlush().catch((e) => globalErrorHandler(e));
       }
     });
 
