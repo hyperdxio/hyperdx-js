@@ -1,6 +1,7 @@
 {
   "name": "@hyperdx/browser",
   "version": "0.26.0",
+  "description": "Deprecated: use @clickhouse/clickstack-browser instead.",
   "license": "Apache-2.0",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -15,7 +16,7 @@
     "@rollup/plugin-terser": "^0.4.1",
     "@rollup/plugin-typescript": "^11.1.1",
     "@types/intercom-web": "^2.8.21",
-    "rollup": "^2.79.2",
+    "rollup": "^2.80.0",
     "rollup-plugin-re": "^1.0.7",
     "rollup-plugin-visualizer": "^5.9.0",
     "typescript": "^5.1.3",
