@@ -3581,7 +3581,7 @@ __metadata:
     "@types/node": "npm:^18.16.0"
     "@types/shimmer": "npm:^1.0.2"
     body-parser: "npm:^1.20.9"
-    browserstack-local: "npm:^1.4.8"
+    browserstack-local: "npm:^1.5.9"
     chai: "npm:^4.3.4"
     chrome-launcher: "npm:^0.15.1"
     chromedriver: "npm:^119.0.1"
@@ -8487,16 +8487,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"browserstack-local@npm:^1.4.8":
-  version: 1.5.5
-  resolution: "browserstack-local@npm:1.5.5"
+"browserstack-local@npm:^1.5.9":
+  version: 1.5.9
+  resolution: "browserstack-local@npm:1.5.9"
   dependencies:
     agent-base: "npm:^6.0.2"
     https-proxy-agent: "npm:^5.0.1"
     is-running: "npm:^2.1.0"
     ps-tree: "npm:=1.2.0"
     temp-fs: "npm:^0.9.9"
-  checksum: 10c0/329b5a68129d17f2b9a37a7b2788847fe25cf59378e6e8c966f387124a5ab651a2c57aa20183a6a5399d93db4545797706c006d24f29723d9f6ea100b8e1b5bc
+  checksum: 10c0/d0b3c1ea6ede53bb2c014bdf0c144f606791bdf01e56a593ad9124a15b7ac1dfbd592987b5cefcd0ce67ed763dfbf8f7d262ed51384c02c5065442a927e68f8a
   languageName: node
   linkType: hard
 
