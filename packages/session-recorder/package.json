@@ -41,7 +41,7 @@
     "@rrweb/types": "^2.1.1",
     "fflate": "0.7.5",
     "long": "^5.2.3",
-    "protobufjs": "~7.6.5",
+    "protobufjs": "~7.6.6",
     "rrweb": "^2.1.1",
     "rrweb-snapshot": "^2.1.1",
     "type-fest": "4.20.1"
