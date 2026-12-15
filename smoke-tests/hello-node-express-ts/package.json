@@ -7,7 +7,8 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc --build",
-    "setup": "cd ../.. && corepack yarn install && corepack yarn nx run-many --targets=build,postbuild --projects=@hyperdx/node-opentelemetry --skip-nx-cache && cd ./smoke-tests/hello-node-express-ts && yarn add file:../../packages/node-opentelemetry",
+    "setup": "cd ../.. && corepack yarn install && corepack yarn nx run-many --targets=build,postbuild --projects=@hyperdx/node-opentelemetry --skip-nx-cache && cd ./smoke-tests/hello-node-express-ts && npm run link-sdk",
+    "link-sdk": "npm pkg set dependencies.@hyperdx/node-opentelemetry=file:../../packages/node-opentelemetry resolutions.@hyperdx/instrumentation-exception=file:../../packages/instrumentation-exception resolutions.@hyperdx/instrumentation-sentry-node=file:../../packages/instrumentation-sentry-node && yarn install",
     "start": "ts-node -r ./instrumentation.ts index.ts",
     "start-js": "node -r ./dist/instrumentation.js ./dist/index.js"
   },
