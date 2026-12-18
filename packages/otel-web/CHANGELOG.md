@@ -1,5 +1,21 @@
 # @hyperdx/otel-web
 
+## 0.20.1
+
+### Patch Changes
+
+- 73cb8ec: fix: catch `forceFlush()` rejection in the `visibilitychange` listener so an export timeout while the page is hidden no longer surfaces as an unhandled `Error: Timeout`
+- c3fcab1: Deprecate the HyperDX SDKs. Use `@clickhouse/clickstack-browser` for browsers and `@clickhouse/clickstack-node` for Node.js; where neither covers a package, use the upstream OpenTelemetry SDKs. Each package's README names its replacement.
+- 0aaa588: Fix a `URIError: URI malformed` thrown from session tracking when the page has
+  an unrelated cookie whose value is not percent-encoded. `findCookieValue` used
+  to decode the entire `document.cookie` string before splitting it, so a single
+  cookie containing a bare `%` (a legal cookie value) made every lookup throw.
+  The error escaped `HyperDX.init()`, which could break host applications that
+  initialize the SDK on their startup path. The value of the requested cookie is
+  now decoded on its own. This ports the upstream fix from splunk-otel-js-web#962.
+- Updated dependencies [c3fcab1]
+  - @hyperdx/instrumentation-exception@0.3.1
+
 ## 0.20.0
 
 ### Minor Changes
