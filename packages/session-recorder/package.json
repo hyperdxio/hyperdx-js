@@ -1,7 +1,7 @@
 {
   "name": "@hyperdx/otel-web-session-recorder",
-  "version": "3.0.0",
-  "description": "HyperDX distribution OpenTelemetry-based session recording",
+  "version": "4.0.0",
+  "description": "Deprecated: use @clickhouse/clickstack-browser instead.",
   "scripts": {
     "prebuild": "npm run postversion",
     "build": "npm run compile",
@@ -13,7 +13,8 @@
     "otlp:compile:pbts": "pbjs -t static-module --force-number opentelemetry-proto/opentelemetry/proto/common/v1/common.proto opentelemetry-proto/opentelemetry/proto/resource/v1/resource.proto opentelemetry-proto/opentelemetry/proto/logs/v1/logs.proto | pbts -o src/LogsProto.d.ts -",
     "postversion": "node ./scripts/version-update.mjs",
     "protoc": "protoc --plugin=../../node_modules/.bin/protoc-gen-ts_proto  --ts_proto_opt=useOptionals=all --ts_proto_opt= --ts_proto_out=./src opentelemetry-proto/opentelemetry/proto/logs/v1/logs.proto --proto_path=./opentelemetry-proto --ts_proto_opt=forceLong=number --ts_proto_opt=esModuleInterop=true",
-    "test": "jest"
+    "test": "jest",
+    "ci:unit": "jest --ci"
   },
   "license": "Apache-2.0",
   "main": "dist/cjs/index.js",
@@ -37,16 +38,16 @@
     "@opentelemetry/api": "^1.9.1",
     "@opentelemetry/core": "^2.8.0",
     "@opentelemetry/resources": "^2.7.1",
-    "@rrweb/types": "^2.1.0",
-    "fflate": "0.7.4",
+    "@rrweb/types": "^2.1.1",
+    "fflate": "0.7.5",
     "long": "^5.2.3",
-    "protobufjs": "~7.6.5",
-    "rrweb": "^2.1.0",
-    "rrweb-snapshot": "^2.1.0",
+    "protobufjs": "~7.6.6",
+    "rrweb": "^2.1.1",
+    "rrweb-snapshot": "^2.1.1",
     "type-fest": "4.20.1"
   },
   "peerDependencies": {
-    "@hyperdx/otel-web": "^0.19.0"
+    "@hyperdx/otel-web": "^0.20.0"
   },
   "devDependencies": {
     "@babel/plugin-transform-runtime": "^7.19.1",
@@ -60,7 +61,7 @@
     "@types/jest": "^29.5.10",
     "jest": "^29.7.0",
     "npm-run-all": "^4.1.5",
-    "rollup": "^2.79.2",
+    "rollup": "^2.80.0",
     "rollup-plugin-istanbul": "^3.0.0",
     "rollup-plugin-polyfill-node": "^0.10.2",
     "rollup-plugin-re": "^1.0.7",

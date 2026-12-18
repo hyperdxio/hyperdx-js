@@ -720,3 +720,38 @@ describe('can produce click events', () => {
     );
   });
 });
+
+describe('visibilitychange auto flush', () => {
+  const capturer = new SpanCapturer();
+
+  afterEach(() => {
+    delete (document as any).visibilityState;
+    sinon.restore();
+    deinit();
+  });
+
+  it('should not leak a rejected forceFlush as an unhandled rejection', async () => {
+    initWithDefaultConfig(capturer);
+    sinon
+      .stub((Rum as any)._processor, 'forceFlush')
+      .rejects(new Error('Timeout'));
+    Object.defineProperty(document, 'visibilityState', {
+      configurable: true,
+      get: () => 'hidden',
+    });
+
+    const unhandled: unknown[] = [];
+    const onUnhandled = (event: PromiseRejectionEvent) => {
+      unhandled.push(event.reason);
+      event.preventDefault();
+    };
+    window.addEventListener('unhandledrejection', onUnhandled);
+    try {
+      window.dispatchEvent(new Event('visibilitychange'));
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(unhandled).to.have.length(0);
+    } finally {
+      window.removeEventListener('unhandledrejection', onUnhandled);
+    }
+  });
+});
