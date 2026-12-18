@@ -2,7 +2,7 @@
   "name": "@hyperdx/instrumentation-sentry-node",
   "author": "Warren <warren@users.noreply.github.com>",
   "license": "Apache-2.0",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Deprecated: run @sentry/node next to the upstream OpenTelemetry SDK or @clickhouse/clickstack-node instead.",
   "homepage": "https://www.hyperdx.io",
   "repository": {

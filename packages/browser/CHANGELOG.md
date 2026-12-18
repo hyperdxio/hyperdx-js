@@ -1,5 +1,17 @@
 # @hyperdx/browser
 
+## 0.26.1
+
+### Patch Changes
+
+- c3fcab1: Deprecate the HyperDX SDKs. Use `@clickhouse/clickstack-browser` for browsers and `@clickhouse/clickstack-node` for Node.js; where neither covers a package, use the upstream OpenTelemetry SDKs. Each package's README names its replacement.
+- Updated dependencies [73cb8ec]
+- Updated dependencies [c3fcab1]
+- Updated dependencies [0aaa588]
+- Updated dependencies [ac43184]
+  - @hyperdx/otel-web@0.20.1
+  - @hyperdx/otel-web-session-recorder@4.0.1
+
 ## 0.26.0
 
 ### Minor Changes
