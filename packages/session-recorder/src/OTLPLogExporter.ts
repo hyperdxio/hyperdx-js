@@ -20,7 +20,7 @@ import type { JsonArray, JsonObject, JsonValue } from 'type-fest';
 
 import * as proto from './opentelemetry/proto/logs/v1/logs';
 import type { AnyValue } from './opentelemetry/proto/common/v1/common';
-import { Log } from './types';
+import { ExportOptions, Log } from './types';
 import { VERSION } from './version';
 
 interface OTLPLogExporterConfig {
@@ -120,7 +120,7 @@ export default class OTLPLogExporter {
     };
   }
 
-  export(logs: Log[]): void {
+  export(logs: Log[], options?: ExportOptions): void {
     if (logs.length === 0) {
       return;
     }
@@ -139,7 +139,7 @@ export default class OTLPLogExporter {
     // keepalive lets the request outlive the page on pagehide/visibility
     // flushes, but its body limit is 64 KiB, so guard on the payload size.
     const keepalive =
-      compressed.byteLength < 65536 && document.visibilityState === 'hidden';
+      options?.pageHiding === true && compressed.byteLength < 65536;
 
     fetch(this.config.beaconUrl, {
       method: 'POST',

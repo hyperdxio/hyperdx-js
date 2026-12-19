@@ -5,6 +5,7 @@ describe('BatchLogProcessor', () => {
   let listeners: Record<string, Array<() => void>>;
   let visibilityState: string;
   let exported: unknown[][];
+  let exportOptions: unknown[];
   let exporter: LogExporter;
 
   const dispatch = (type: string) => {
@@ -16,9 +17,11 @@ describe('BatchLogProcessor', () => {
     listeners = {};
     visibilityState = 'visible';
     exported = [];
+    exportOptions = [];
     exporter = {
-      export: (logs) => {
+      export: (logs, options) => {
         exported.push(logs);
+        exportOptions.push(options);
       },
     } as LogExporter;
 
@@ -70,5 +73,24 @@ describe('BatchLogProcessor', () => {
     dispatch('visibilitychange');
     expect(exported).toHaveLength(1);
     expect(exported[0]).toHaveLength(1);
+  });
+
+  it('asks for keepalive on pagehide while the page is still visible', () => {
+    const processor = new BatchLogProcessor(exporter, {});
+    processor.onLog(convert('test-log', 1));
+
+    // pagehide fires before visibilityState turns hidden
+    dispatch('pagehide');
+
+    expect(exportOptions).toEqual([{ pageHiding: true }]);
+  });
+
+  it('does not ask for keepalive on a scheduled flush', () => {
+    const processor = new BatchLogProcessor(exporter, {});
+    processor.onLog(convert('test-log', 1));
+
+    jest.runAllTimers();
+
+    expect(exportOptions).toEqual([undefined]);
   });
 });
