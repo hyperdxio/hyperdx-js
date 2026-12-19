@@ -141,13 +141,27 @@ export default class OTLPLogExporter {
     const keepalive =
       options?.pageHiding === true && compressed.byteLength < 65536;
 
-    fetch(this.config.beaconUrl, {
-      method: 'POST',
-      body: compressed,
-      headers: updatedHeaders,
-      keepalive,
-    }).catch(() => {
-      // TODO remove this once we have ingest with correct cors headers
-    });
+    const send = (keepalive: boolean) =>
+      fetch(this.config.beaconUrl, {
+        method: 'POST',
+        body: compressed,
+        headers: updatedHeaders,
+        keepalive,
+      });
+
+    send(keepalive)
+      .catch((error) => {
+        // In-flight keepalive requests share a 64 KiB budget per origin, so
+        // the browser can reject this one when other exports are pending.
+        // The logs are already off the queue, so retry once without
+        // keepalive rather than drop them while the page is still alive.
+        if (keepalive) {
+          return send(false);
+        }
+        throw error;
+      })
+      .catch(() => {
+        // TODO remove this once we have ingest with correct cors headers
+      });
   }
 }

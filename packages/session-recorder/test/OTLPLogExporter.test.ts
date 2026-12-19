@@ -29,4 +29,42 @@ describe('OTLPLogExporter', () => {
   it('sends without keepalive otherwise', () => {
     expect(exportLogs().keepalive).toBe(false);
   });
+
+  const flushPromises = async () => {
+    for (let i = 0; i < 5; i++) {
+      await Promise.resolve();
+    }
+  };
+
+  it('retries once without keepalive when a keepalive request is rejected', async () => {
+    fetchMock.mockImplementationOnce(() => Promise.reject(new TypeError()));
+
+    exportLogs({ pageHiding: true });
+    await flushPromises();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0][1].keepalive).toBe(true);
+    expect(fetchMock.mock.calls[1][1].keepalive).toBe(false);
+    expect(fetchMock.mock.calls[1][1].body).toBe(
+      fetchMock.mock.calls[0][1].body,
+    );
+  });
+
+  it('does not retry when the retry is rejected too', async () => {
+    fetchMock.mockImplementation(() => Promise.reject(new TypeError()));
+
+    exportLogs({ pageHiding: true });
+    await flushPromises();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not retry a rejected request that was sent without keepalive', async () => {
+    fetchMock.mockImplementation(() => Promise.reject(new TypeError()));
+
+    exportLogs();
+    await flushPromises();
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });
