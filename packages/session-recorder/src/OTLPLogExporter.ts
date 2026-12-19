@@ -20,7 +20,7 @@ import type { JsonArray, JsonObject, JsonValue } from 'type-fest';
 
 import * as proto from './opentelemetry/proto/logs/v1/logs';
 import type { AnyValue } from './opentelemetry/proto/common/v1/common';
-import { Log } from './types';
+import { ExportOptions, Log } from './types';
 import { VERSION } from './version';
 
 interface OTLPLogExporterConfig {
@@ -120,7 +120,7 @@ export default class OTLPLogExporter {
     };
   }
 
-  export(logs: Log[]): void {
+  export(logs: Log[], options?: ExportOptions): void {
     if (logs.length === 0) {
       return;
     }
@@ -136,12 +136,32 @@ export default class OTLPLogExporter {
       ? Object.assign({}, defaultHeaders, this.config.headers)
       : defaultHeaders;
 
-    fetch(this.config.beaconUrl, {
-      method: 'POST',
-      body: compressed,
-      headers: updatedHeaders,
-    }).catch(() => {
-      // TODO remove this once we have ingest with correct cors headers
-    });
+    // keepalive lets the request outlive the page on pagehide/visibility
+    // flushes, but its body limit is 64 KiB, so guard on the payload size.
+    const keepalive =
+      options?.pageHiding === true && compressed.byteLength < 65536;
+
+    const send = (keepalive: boolean) =>
+      fetch(this.config.beaconUrl, {
+        method: 'POST',
+        body: compressed,
+        headers: updatedHeaders,
+        keepalive,
+      });
+
+    send(keepalive)
+      .catch((error) => {
+        // In-flight keepalive requests share a 64 KiB budget per origin, so
+        // the browser can reject this one when other exports are pending.
+        // The logs are already off the queue, so retry once without
+        // keepalive rather than drop them while the page is still alive.
+        if (keepalive) {
+          return send(false);
+        }
+        throw error;
+      })
+      .catch(() => {
+        // TODO remove this once we have ingest with correct cors headers
+      });
   }
 }

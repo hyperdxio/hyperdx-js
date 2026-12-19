@@ -22,9 +22,15 @@ export interface Log {
   attributes?: JsonObject;
 }
 
+export interface ExportOptions {
+  /** The page is being hidden or unloaded, so the request must outlive it. */
+  pageHiding?: boolean;
+}
+
 export interface LogExporter {
   export(
     spans: Log[],
+    options?: ExportOptions,
     // resultCallback: (result: ExportResult) => void
   ): void;
 
