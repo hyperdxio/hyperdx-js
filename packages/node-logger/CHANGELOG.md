@@ -1,5 +1,11 @@
 # @hyperdx/node-logger
 
+## 0.5.1
+
+### Patch Changes
+
+- c3fcab1: Deprecate the HyperDX SDKs. Use `@clickhouse/clickstack-browser` for browsers and `@clickhouse/clickstack-node` for Node.js; where neither covers a package, use the upstream OpenTelemetry SDKs. Each package's README names its replacement.
+
 ## 0.5.0
 
 ### Minor Changes

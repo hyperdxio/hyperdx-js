@@ -2,7 +2,7 @@
   "name": "@hyperdx/instrumentation-exception",
   "author": "Warren <warren@users.noreply.github.com>",
   "license": "Apache-2.0",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Deprecated: @clickhouse/clickstack-node and @clickhouse/clickstack-browser capture exceptions without it.",
   "homepage": "https://www.hyperdx.io",
   "repository": {
@@ -33,7 +33,7 @@
     "node": ">=22.0.0"
   },
   "dependencies": {
-    "@hyperdx/instrumentation-sentry-node": "^0.2.0",
+    "@hyperdx/instrumentation-sentry-node": "^0.2.2",
     "@opentelemetry/core": "^2.8.0",
     "@opentelemetry/instrumentation": "^0.218.0",
     "@opentelemetry/semantic-conventions": "^1.41.1",
