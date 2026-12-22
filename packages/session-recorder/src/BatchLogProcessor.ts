@@ -17,7 +17,7 @@ limitations under the License.
 import { context } from '@opentelemetry/api';
 import { suppressTracing } from '@opentelemetry/core';
 import type { JsonValue, JsonObject } from 'type-fest';
-import type { Log, LogExporter } from './types';
+import type { ExportOptions, Log, LogExporter } from './types';
 
 export interface BatchLogProcessorConfig {
   scheduledDelayMillis?: number;
@@ -34,8 +34,19 @@ export class BatchLogProcessor {
     this.scheduledDelayMillis = config?.scheduledDelayMillis || 5000;
     this.exporter = exporter;
 
-    window.addEventListener('unload', () => {
-      this._flushAll();
+    // Flush on visibilitychange/pagehide instead of the deprecated unload
+    // event, which Chrome blocks via Permissions Policy and which makes the
+    // page ineligible for the back/forward cache.
+    // https://developer.chrome.com/docs/web-platform/deprecating-unload
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        this._flushAll({ pageHiding: true });
+      }
+    });
+    // pagehide fires before the visibility state changes to hidden, so this
+    // flush must request keepalive itself instead of relying on the state.
+    window.addEventListener('pagehide', () => {
+      this._flushAll({ pageHiding: true });
     });
   }
 
@@ -50,12 +61,12 @@ export class BatchLogProcessor {
     }
   }
 
-  _flushAll(): void {
+  _flushAll(options?: ExportOptions): void {
     this.lastBatchSent = Date.now();
 
     context.with(suppressTracing(context.active()), () => {
       const logsToExport = this.logs.splice(0, this.logs.length);
-      this.exporter.export(logsToExport);
+      this.exporter.export(logsToExport, options);
     });
   }
 }
